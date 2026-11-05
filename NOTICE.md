@@ -6,7 +6,9 @@ same license as PROPKA (see `LICENSE`).
 
 - Upstream: https://github.com/jensengroup/propka (tag `v3.5.1`, commit `94142ff`)
 - PROPKA authors: Jan H. Jensen group and PROPKA contributors.
-- Parameter file `propka.cfg` and residue bond data are derived from PROPKA.
+- The parameter file `src/data/propka.cfg` is copied from PROPKA.
+- `tests/data/` holds PROPKA's regression PDB files and reference results.
+- Intentional differences from PROPKA are listed in `DEVIATIONS.md`.
 
 Please cite PROPKA when using zpropka:
 
