@@ -161,3 +161,14 @@ test "regression: 3SGB --titrate_only" {
 test "regression: 1HPX-warn --quiet" {
     try runCase(cases[6]);
 }
+
+test "api: predictPdb returns additive per-group results" {
+    var result = try zpropka.api.predictPdb(std.testing.allocator, @embedFile("data/1FTJ-Chain-A.pdb"), "1FTJ-Chain-A", .{});
+    defer result.deinit();
+    try std.testing.expect(result.groups.len > 10);
+    for (result.groups) |g| {
+        if (g.pka >= 99.0) continue; // PROPKA marks non-titrating (e.g. disulfide) groups 99.99
+        const sum = g.model_pka + g.desolvation + g.sidechain_hbond + g.backbone_hbond + g.coulomb;
+        try std.testing.expectApproxEqAbs(g.pka, sum, 0.011);
+    }
+}

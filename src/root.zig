@@ -28,6 +28,7 @@ pub const input = @import("input.zig");
 pub const output = @import("output.zig");
 pub const json_output = @import("json_output.zig");
 pub const lib = @import("lib.zig");
+pub const api = @import("api.zig");
 
 pub const Parameters = parameters.Parameters;
 pub const Options = lib.Options;
