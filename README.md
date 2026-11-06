@@ -33,3 +33,20 @@ zpropka protein.pdb --titrate_only "A:10,A:11"
 and the determinant breakdown: desolvation (`regular`, `re`), side-chain
 hydrogen bonds, backbone hydrogen bonds and Coulomb interactions, each with
 per-partner contributions.
+
+## Library use
+
+```zig
+const zpropka = @import("zpropka");
+
+var result = try zpropka.api.predictPdb(allocator, pdb_text, "name", .{});
+defer result.deinit();
+for (result.groups) |g| {
+    // g.residue_type, g.chain_id, g.res_num, g.icode, g.pka, g.model_pka,
+    // g.desolvation, g.sidechain_hbond, g.backbone_hbond, g.coulomb, ...
+}
+```
+
+The terms add up to `pka` (PROPKA's additive model); groups PROPKA does not
+titrate (e.g. disulfide-bonded CYS) have `pka` 99.99. zreduce uses this API
+for `zreduce pka --engine propka` (`zig build -Dpropka=true`).
