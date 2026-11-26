@@ -210,8 +210,8 @@ pub const Protonate = struct {
 
     fn hName(self: *Protonate, atom: *const Atom, idx: ?usize) ![]const u8 {
         const rest = if (atom.name.len > 0) atom.name[1..] else "";
-        if (idx) |i| return std.fmt.allocPrint(self.gpa, "H{s}{d}", .{ rest, i });
-        return std.fmt.allocPrint(self.gpa, "H{s}", .{rest});
+        if (idx) |i| return self.gpa.print("H{s}{d}", .{ rest, i });
+        return self.gpa.print("H{s}", .{rest});
     }
 
     /// Add a proton to an atom at a specific position.

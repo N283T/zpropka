@@ -280,8 +280,9 @@ pub const Parameters = struct {
     }
 
     fn floatField(self: *Parameters, key: []const u8) ?*f64 {
-        inline for (@typeInfo(Parameters).@"struct".fields) |f| {
-            if (f.type == f64 and std.mem.eql(u8, key, f.name)) return &@field(self, f.name);
+        const info = @typeInfo(Parameters).@"struct";
+        inline for (info.field_names, info.field_types) |name, T| {
+            if (T == f64 and std.mem.eql(u8, key, name)) return &@field(self, name);
         }
         return null;
     }

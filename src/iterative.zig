@@ -57,7 +57,7 @@ const Iterative = struct {
     }
 
     fn dets(self: *Iterative, t: group_mod.DetType) *std.ArrayList(TempDet) {
-        return &self.determinants[@intFromEnum(t)];
+        return &self.determinants[@backingInt(t)];
     }
 };
 

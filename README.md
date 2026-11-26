@@ -19,7 +19,7 @@ zig build -Doptimize=ReleaseFast
 zig build test        # unit tests + PROPKA regression suite (tests/data)
 ```
 
-Requires Zig 0.16 and a C library (libm).
+Requires Zig 0.17 and a C library (libm).
 
 ## Usage
 
