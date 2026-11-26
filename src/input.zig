@@ -67,7 +67,7 @@ pub fn getAtomLinesFromPdb(
         // Identify the configuration; convert digits to letters
         if (alt_conf_tag >= '1' and alt_conf_tag <= '9') alt_conf_tag += 16;
         if (alt_conf_tag == ' ') alt_conf_tag = 'A';
-        const conformation = try std.fmt.allocPrint(gpa, "{d}{c}", .{ model, alt_conf_tag });
+        const conformation = try gpa.print("{d}{c}", .{ model, alt_conf_tag });
         // set the terminal
         if (is_atom) {
             const rn = pm.strip(residue_name);

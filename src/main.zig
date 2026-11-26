@@ -163,7 +163,7 @@ pub fn main(init: std.process.Init) !void {
 
     var out: std.Io.Writer.Allocating = .init(arena);
     try zpropka.output.writePka(&out.writer, mc, today());
-    const pka_path = output_path orelse try std.fmt.allocPrint(arena, "{s}.pka", .{name});
+    const pka_path = output_path orelse try arena.print("{s}.pka", .{name});
     try writeFile(pka_path, out.written());
 
     if (json_path) |jp| {

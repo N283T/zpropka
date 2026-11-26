@@ -78,7 +78,7 @@ pub const Atom = struct {
         var elem = std.mem.trim(u8, pm.strip(pm.slice(line, 12, 14)), "0123456789");
         if (a.name.len == 4 and elem.len > 0) elem = elem[0..1];
         if (elem.len == 2) {
-            a.element = try std.fmt.allocPrint(gpa, "{c}{c}", .{ elem[0], std.ascii.toLower(elem[1]) });
+            a.element = try gpa.print("{c}{c}", .{ elem[0], std.ascii.toLower(elem[1]) });
         } else {
             a.element = try gpa.dupe(u8, elem);
         }

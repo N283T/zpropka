@@ -95,7 +95,7 @@ pub const Group = struct {
     common_charge_centre: bool = false,
 
     pub fn dets(self: *Group, t: DetType) *std.ArrayList(Determinant) {
-        return &self.determinants[@intFromEnum(t)];
+        return &self.determinants[@backingInt(t)];
     }
 
     /// `Group.__init__` followed by the subclass constructor for `kind`.
@@ -294,7 +294,7 @@ pub const Group = struct {
         if (params.model_pkas.get(self.residue_type)) |mp| {
             if (!self.model_pka_set) {
                 self.model_pka = mp;
-                const key = try std.fmt.allocPrint(env.gpa, "{s}-{s}", .{ pm.strip(self.atom.res_name), pm.strip(self.atom.name) });
+                const key = try env.gpa.print("{s}-{s}", .{ pm.strip(self.atom.res_name), pm.strip(self.atom.name) });
                 if (params.custom_model_pkas.get(key)) |cm| self.model_pka = cm;
                 self.model_pka_set = true;
             }
@@ -622,7 +622,7 @@ fn isProteinGroup(env: Env, atom: *Atom) !?*Group {
     if (atom.isName("C")) {
         if (atom.countBondedElements("O") == 1) return try Group.create(gpa, atom, .bbc);
     }
-    const key = try std.fmt.allocPrint(gpa, "{s}-{s}", .{ atom.res_name, atom.name });
+    const key = try gpa.print("{s}-{s}", .{ atom.res_name, atom.name });
     if (env.params.protein_group_mapping.get(key)) |cls| {
         const map = std.StaticStringMap(Kind).initComptime(.{
             .{ "COO", .coo }, .{ "HIS", .his }, .{ "CYS", .cys }, .{ "TYR", .tyr },

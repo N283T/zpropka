@@ -29,7 +29,7 @@ pub fn assignSybylType(gpa: Allocator, atom: *Atom) !void {
     if (aromatic) {
         for (ring_atoms) |ra| {
             if (ra.isElement("C") or ra.isElement("N")) {
-                setType(ra, try std.fmt.allocPrint(gpa, "{s}.ar", .{ra.element}));
+                setType(ra, try gpa.print("{s}.ar", .{ra.element}));
             }
         }
         return;
@@ -97,7 +97,7 @@ pub fn assignSybylType(gpa: Allocator, atom: *Atom) !void {
             for (bonded) |ba| {
                 if (calc.squaredDistance(atom, ba) < MAX_C_TRIPLE_BOND_SQUARED) {
                     setType(atom, "C.1");
-                    setType(ba, try std.fmt.allocPrint(gpa, "{s}.1", .{ba.element}));
+                    setType(ba, try gpa.print("{s}.1", .{ba.element}));
                 }
             }
             if (atom.sybyl_assigned) return;
